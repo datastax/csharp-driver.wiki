@@ -8,6 +8,8 @@ You can build the solution with [msbuild](http://msdn.microsoft.com/en-us/librar
 
 Example: `MSBuild.exe build/build.proj /v:m /t:test`
 
+Check out the [MSBuild Command-Line Reference](http://msdn.microsoft.com/en-us/library/ms164311.aspx).
+
 ### Build targets
 
 #### compile
@@ -49,7 +51,7 @@ You will need to set the BUILD_NUMBER environment variable.
 Example using environment variables:
 
 ```bash
-$ MSBuild.exe build/build.proj /v:m /t:ci
+$ MSBuild.exe build/build.proj /v:n /t:ci
 ```
 
 Example using command line arguments:
@@ -59,5 +61,5 @@ Example using command line arguments:
 Example using environment variables:
 
 ```bash
-$ MSBuild.exe build/build.proj /v:m /t:ci "/p:NUNIT_PATH=C:\Program Files (x86)\NUnit 2.6.3\bin" /p:BUILD_NUMBER=12345
+$ MSBuild.exe build/build.proj /v:n /t:ci "/p:NUNIT_PATH=C:\Program Files (x86)\NUnit 2.6.3\bin" /p:BUILD_NUMBER=12345
 ```
