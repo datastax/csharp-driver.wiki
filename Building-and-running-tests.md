@@ -1,5 +1,7 @@
 # Building and running tests
 
+To run the test you will need to have [NUnit](http://nunit.org/?p=download) installed.
+
 ## Visual Studio
 You can use Visual Studio 2012 and above to build the solution and run the tests.
 
