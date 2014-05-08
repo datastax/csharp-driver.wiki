@@ -1,5 +1,3 @@
-# Building and running tests
-
 To run the test you need to have [NUnit 2.6](http://nunit.org/?p=download) installed.
 
 ## Using Visual Studio
