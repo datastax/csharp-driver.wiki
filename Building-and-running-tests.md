@@ -1,4 +1,8 @@
-To run the test you need to have [NUnit 2.6](http://nunit.org/?p=download) installed.
+### Prerequisites
+
+To run the unit and integration tests you need to have [NUnit 2.6](http://nunit.org/?p=download) installed.
+
+To run the integration tests you need a working [ccm](https://github.com/pcmanus/ccm) on your machine and to have [`python.exe` in your %PATH%. 
 
 ## Using Visual Studio
 You can use [Visual Studio 2012+ to build the solution and run the tests](http://msdn.microsoft.com/en-us/library/ms182470.aspx).
@@ -55,10 +59,6 @@ $ MSBuild.exe build/build.proj /v:n /t:ci
 ```
 
 Example using command line arguments:
-
-
-
-Example using environment variables:
 
 ```bash
 $ MSBuild.exe build/build.proj /v:n /t:ci "/p:NUNIT_PATH=C:\Program Files (x86)\NUnit 2.6.3\bin" /p:BUILD_NUMBER=12345
