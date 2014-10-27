@@ -2,7 +2,9 @@
 
 To run the unit and integration tests you need to have [NUnit 2.6](http://nunit.org/?p=download) installed.
 
-To run the integration tests you need a working [ccm](https://github.com/pcmanus/ccm) on your machine and to have [python.exe in your PATH environment variable](https://docs.python.org/2/using/windows.html#finding-the-python-executable). 
+To run the integration tests you need a working [ccm](https://github.com/pcmanus/ccm) on your machine and make a ccm command accessible from command line path (you can create a ccm.cmd file that executes ccm with the provided args `python "<path-to-ccm>\ccm" %*`).
+
+This way you should be able to run `$ cmd.exe /c ccm help` using command line.
 
 ## Using Visual Studio
 You can use [Visual Studio 2012+ to build the solution and run the tests](http://msdn.microsoft.com/en-us/library/ms182470.aspx).
@@ -10,7 +12,7 @@ You can use [Visual Studio 2012+ to build the solution and run the tests](http:/
 ## Using MSBuild
 You can build the solution with [msbuild](http://msdn.microsoft.com/en-us/library/ms164311.aspx) using the `build/build.proj` file.
 
-Example: `MSBuild.exe build/build.proj /v:m /t:test`
+Example: `$ MSBuild.exe build/build.proj /v:m /t:test`
 
 Check out the [MSBuild Command-Line Reference](http://msdn.microsoft.com/en-us/library/ms164311.aspx).
 
