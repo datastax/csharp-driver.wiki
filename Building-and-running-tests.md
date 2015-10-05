@@ -2,17 +2,21 @@
 
 To run the unit and integration tests you need to have [NUnit 2.6](http://nunit.org/?p=download) installed.
 
-To run the integration tests you need a working [ccm](https://github.com/pcmanus/ccm) on your machine and make a ccm command accessible from command line path (you can create a ccm.cmd file that executes ccm with the provided args `python "<path-to-ccm>\ccm" %*`).
+To run the integration tests you need a working [ccm](https://github.com/pcmanus/ccm) on your machine and make a ccm command accessible from command line path.
 
-This way you should be able to run `$ cmd.exe /c ccm help` using command line.
+This way you should be able to run `> cmd.exe /c ccm help` using command line on Windows or `$ /usr/local/bin/ccm help` on Linux / OS X.
 
-## Using Visual Studio
+## Windows
+
+.NET 4.0+
+
+### Using Visual Studio
 You can use [Visual Studio 2012+ to build the solution and run the tests](http://msdn.microsoft.com/en-us/library/ms182470.aspx).
 
-## Using MSBuild
+### Using MSBuild
 You can build the solution with [msbuild](http://msdn.microsoft.com/en-us/library/ms164311.aspx) using the `build/build.proj` file.
 
-Example: `$ MSBuild.exe build/build.proj /v:m /t:test`
+Example: `> MSBuild.exe build\build.proj /v:m /t:test`
 
 Check out the [MSBuild Command-Line Reference](http://msdn.microsoft.com/en-us/library/ms164311.aspx).
 
@@ -23,7 +27,7 @@ Check out the [MSBuild Command-Line Reference](http://msdn.microsoft.com/en-us/l
 Clean previous builds and compiles the solution.
 
 ```bash
-$ MSBuild.exe build/build.proj /v:m /t:compile
+> MSBuild.exe build/build.proj /v:m /t:compile
 ```
 
 #### unit-test
@@ -31,7 +35,7 @@ $ MSBuild.exe build/build.proj /v:m /t:compile
 Execute `compile` target and runs the test located in the Cassandra.Tests project. 
 
 ```bash
-$ MSBuild.exe build/build.proj /v:m /t:unit-test
+> MSBuild.exe build/build.proj /v:m /t:unit-test
 ```
 
 To run the unit test, you will need to have the `NUNIT_PATH` environment variable pointing to the bin folder of the Nunit installation path, for example: `C:\Program Files (x86)\NUnit 2.6.3\bin`. 
@@ -39,29 +43,42 @@ To run the unit test, you will need to have the `NUNIT_PATH` environment variabl
 As an alternative, you can set `NUNIT_PATH` as a project-level property, using the switch `/p`:
 
 ```bash
-$ MSBuild.exe build/build.proj /v:m /t:unit-test "/p:NUNIT_PATH=C:\Program Files (x86)\NUnit 2.6.3\bin"
+> MSBuild.exe build\build.proj /v:m /t:unit-test "/p:NUNIT_PATH=C:\Program Files (x86)\NUnit 2.6.3\bin"
 ```
 
 #### test
 
-Runs `unit-test` target and runs the tests located in the Cassandra.IntegrationTests project.
+Runs `unit-test` target plus the tests located in the Cassandra.IntegrationTests project, of [category](http://www.nunit.org/index.php?p=category&r=2.6) `short`.
 
 It also requires NUNIT_PATH environment variable.
 
-#### ci
-
-Modifies the assembly info to include the build number and runs `test` target.
-
-You will need to set the BUILD_NUMBER environment variable.
-
-Example using environment variables:
+You should set the Cassandra version you want to run the test against, using `TEST_CASSANDRA_VERSION` environment variable.
 
 ```bash
-$ MSBuild.exe build/build.proj /v:n /t:ci
+> set TEST_CASSANDRA_VERSION=2.1.9
+> MSBuild.exe build\build.proj /v:m /t:test
 ```
 
-Example using command line arguments:
+#### ci
+
+Until all integration tests run stable on all environment, you can select which tests to run using the `ci` target and specifying the test to include using the `INCLUDE_TEST` property.
 
 ```bash
-$ MSBuild.exe build/build.proj /v:n /t:ci "/p:NUNIT_PATH=C:\Program Files (x86)\NUnit 2.6.3\bin" /p:BUILD_NUMBER=12345
+> MSBuild.exe build/build.proj /v:n /t:ci /p:INCLUDE_TEST=Cassandra.IntegrationTests.Core.CollectionsTests,Cassandra.IntegrationTests.Core.ControlConnectionTests
+```
+
+## Linux / OS X
+Mono 3.12+
+
+### Using bash
+You can build the solution with [xbuild](http://www.mono-project.com/docs/tools+libraries/tools/xbuild/) and run the test using `nunit-console` under Mono.
+
+You should set the Cassandra version you want to run the test against, using `TEST_CASSANDRA_VERSION` environment variable.
+
+```bash
+$ export TEST_CASSANDRA_VERSION=2.1.9
+$ nuget restore src/Cassandra.sln
+$ nuget install NUnit.Runners -Version 2.6.4 -OutputDirectory testrunner
+$ xbuild /p:Configuration=Release /v:m /p:restorepackages=false src/Cassandra.sln
+$ mono ./testrunner/NUnit.Runners.2.6.4/tools/nunit-console.exe src/Cassandra.Tests/bin/Release/Cassandra.Tests.dll src/Cassandra.IntegrationTests/bin/Release/Cassandra.IntegrationTests.dll -labels -exclude=long,duration
 ```
