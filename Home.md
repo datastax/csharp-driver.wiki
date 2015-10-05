@@ -10,6 +10,6 @@ Internal Wiki for project developers and testers.
 
 - [[Building the solution and running the tests|Building-and-running-tests]]
 
-  [doc-index]: http://www.datastax.com/documentation/developer/csharp-driver/2.1/
+  [doc-index]: http://docs.datastax.com/en/developer/csharp-driver/2.7/
   [getting-started]: http://planetcassandra.org/getting-started-with-apache-cassandra-and-net/
-  [api-docs]: http://www.datastax.com/drivers/csharp/2.1/
+  [api-docs]: http://docs.datastax.com/en/drivers/csharp/2.7/html/N_Cassandra.htm
