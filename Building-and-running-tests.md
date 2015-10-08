@@ -55,7 +55,7 @@ It also requires NUNIT_PATH environment variable.
 You should set the Cassandra version you want to run the test against, using `TEST_CASSANDRA_VERSION` environment variable.
 
 ```bash
-> set TEST_CASSANDRA_VERSION=2.1.9
+> set CASSANDRA_VERSION=2.2.2
 > MSBuild.exe build\build.proj /v:m /t:test
 ```
 
@@ -73,10 +73,10 @@ Mono 3.12+
 ### Using bash
 You can build the solution with [xbuild](http://www.mono-project.com/docs/tools+libraries/tools/xbuild/) and run the test using `nunit-console` under Mono.
 
-You should set the Cassandra version you want to run the test against, using `TEST_CASSANDRA_VERSION` environment variable.
+You should set the Cassandra version you want to run the test against, using `CASSANDRA_VERSION` environment variable.
 
 ```bash
-$ export TEST_CASSANDRA_VERSION=2.1.9
+$ export CASSANDRA_VERSION=2.2.2
 $ nuget restore src/Cassandra.sln
 $ nuget install NUnit.Runners -Version 2.6.4 -OutputDirectory testrunner
 $ xbuild /p:Configuration=Release /v:m /p:restorepackages=false src/Cassandra.sln
