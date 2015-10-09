@@ -52,7 +52,7 @@ Runs `unit-test` target plus the tests located in the Cassandra.IntegrationTests
 
 It also requires NUNIT_PATH environment variable.
 
-You should set the Cassandra version you want to run the test against, using `TEST_CASSANDRA_VERSION` environment variable.
+You should set the Cassandra version you want to run the test against, using `CASSANDRA_VERSION` environment variable.
 
 ```bash
 > set CASSANDRA_VERSION=2.2.2
