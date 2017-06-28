@@ -2,7 +2,7 @@ DataStax C# drivers support .NET 4.5+ and .NET Core 1.0+.
 
 ## Prerequisites
 
-- [.NET Core](https://www.microsoft.com/net/download/core)
+- [.NET Core 1.0 tools](https://www.microsoft.com/net/download/core)
 
 ## Building
 
