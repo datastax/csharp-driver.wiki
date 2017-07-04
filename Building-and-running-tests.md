@@ -11,6 +11,16 @@ dotnet restore src
 dotnet build src/Cassandra.sln
 ```
 
+On Windows, the command `dotnet build src/Cassandra.sln` should succeed while on macOS / Linux it may fail due to the [lack of support for .NET Framework builds on non-Windows platforms][sdk-non-win].
+
+You can build specific projects against specific target frameworks on any platform:
+
+```
+dotnet build src/Cassandra/Cassandra.csproj -f netstandard1.5
+dotnet build src/Cassandra.Tests/Cassandra.Tests.csproj -f netcoreapp1.0
+dotnet build src/Cassandra.IntegrationTests/Cassandra.IntegrationTests.csproj -f netcoreapp1.0
+```
+
 ## Running Unit Tests
 
 ```
@@ -28,3 +38,9 @@ To run the integration tests you need [ccm](https://github.com/pcmanus/ccm) on y
 ```
 dotnet test src/Cassandra.IntegrationTests/Cassandra.IntegrationTests.csproj -f netcoreapp1.0
 ```
+
+## IDE Support
+
+You can build and run tests on Visual Studio 2017+ and JetBrains Rider (cross-platform) by opening the solution file `Cassandra.sln` with any of those applications.
+
+[sdk-non-win]: https://github.com/dotnet/sdk/issues/335
