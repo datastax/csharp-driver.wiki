@@ -2,7 +2,7 @@ DataStax C# drivers support .NET 4.5+ and .NET Core 1.0+.
 
 ## Prerequisites
 
-- [.NET Core 1.0 tools](https://www.microsoft.com/net/download/core)
+- [.NET Core 2.1 tools](https://www.microsoft.com/net/download/core) (2.1.101 and above)
 
 ## Building
 
@@ -17,26 +17,26 @@ You can build specific projects against specific target frameworks on any platfo
 
 ```
 dotnet build src/Cassandra/Cassandra.csproj -f netstandard1.5
-dotnet build src/Cassandra.Tests/Cassandra.Tests.csproj -f netcoreapp1.0
-dotnet build src/Cassandra.IntegrationTests/Cassandra.IntegrationTests.csproj -f netcoreapp1.0
+dotnet build src/Cassandra.Tests/Cassandra.Tests.csproj -f netcoreapp2.0
+dotnet build src/Cassandra.IntegrationTests/Cassandra.IntegrationTests.csproj -f netcoreapp2.0
 ```
 
 ## Running Unit Tests
 
 ```
-dotnet test src/Cassandra.Tests/Cassandra.Tests.csproj -f netcoreapp1.0
+dotnet test src/Cassandra.Tests/Cassandra.Tests.csproj -f netcoreapp2.0
 ```
 
-The target frameworks supported by the test projects are `netcoreapp1.0` and `net452`.
+The target frameworks supported by the test projects are `netcoreapp2.0` and `net452`.
 
-There are more than 450 unit tests, running them should take no more than 3 minutes (usually less).
+There are more than 580 unit tests, running them should take no more than 3 minutes (usually less).
 
 ## Running Integration Tests
 
 To run the integration tests you need [ccm](https://github.com/pcmanus/ccm) on your machine and make a ccm command accessible from command line path. You should be able to run `> cmd.exe /c ccm help` using command line on Windows or `$ /usr/local/bin/ccm help` on Linux / macOS.
 
 ```
-dotnet test src/Cassandra.IntegrationTests/Cassandra.IntegrationTests.csproj -f netcoreapp1.0
+dotnet test src/Cassandra.IntegrationTests/Cassandra.IntegrationTests.csproj -f netcoreapp2.0
 ```
 
 ## IDE Support
