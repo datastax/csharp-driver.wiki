@@ -35,6 +35,12 @@ There are more than 580 unit tests, running them should take no more than 3 minu
 
 To run the integration tests you need [ccm](https://github.com/pcmanus/ccm) on your machine and make a ccm command accessible from command line path. You should be able to run `> cmd.exe /c ccm help` using command line on Windows or `$ /usr/local/bin/ccm help` on Linux / macOS.
 
+You also need [simulacron](https://github.com/datastax/simulacron):
+1. Download the latest jar file [here](https://github.com/datastax/simulacron/releases).
+2. Set `SIMULACRON_PATH` environment variable to the path of the jar file you downloaded in the previous step.
+
+Finally, to run the tests:
+
 ```
 dotnet test src/Cassandra.IntegrationTests/Cassandra.IntegrationTests.csproj -f netcoreapp2.0
 ```
