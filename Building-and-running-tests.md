@@ -42,7 +42,7 @@ You also need [simulacron](https://github.com/datastax/simulacron):
 Finally, to run the tests:
 
 ```
-dotnet test src/Cassandra.IntegrationTests/Cassandra.IntegrationTests.csproj -f netcoreapp2.0 --filter TestCategory=short
+dotnet test src/Cassandra.IntegrationTests/Cassandra.IntegrationTests.csproj -f netcoreapp2.0 --filter "(TestCategory!=long)&(TestCategory!=memory)"
 ```
 
 ## IDE Support
